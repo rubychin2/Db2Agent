@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Agent</title>
+    <script>
+  // window.wxOConfiguration = {
+  //   clientVersion: "latest",
+  //   orchestrationID: "20241125-0629-2404-208e-6d4eadc7b5dd_20241125-0650-0966-50a5-b6dc6a1a8cd7",
+  //   hostUrl: "https://preprod.dl.watson-orchestrate.ibm.com",
+  //   rootElementId: "root",
+  //   // token: "<CLIENT_JWT_GOES_HERE>"
+  // };
+
+  // window.wxOConfiguration = {
+  //   clientVersion: "latest",
+  //    orchestrationID: "954e646abb234c37ae16e0c22b388243_1cd425a8-729c-4d02-8777-b651a0ead6b5",
+  //   hostUrl: "https://us-south.watson-orchestrate.test.cloud.ibm.com",
+  //    rootElementId: "root",
+  //    showLauncher: true, // set to false to render the chat window directly
+  //   // token: "<CLIENT_JWT_GOES_HERE>",
+  //    crn: "crn:v1:staging:public:watsonx-orchestrate:us-south:a/954e646abb234c37ae16e0c22b388243:1cd425a8-729c-4d02-8777-b651a0ead6b5::", 
+  // deploymentPlatform: "ibmcloud"
+  //  };
+
+    window.wxOConfiguration = {
+      //orchestrationID: "954e646abb234c37ae16e0c22b388243_9fc0153c-c6c2-4387-95bd-baa11fee8e99",
+      orchestrationID: "ea3bac67a91b4a46b0526ded1cb88ad5_61093334-b55e-4075-8e6f-fcb3d779b029",
+      hostURL: "https://us-south.watson-orchestrate.cloud.ibm.com",
+      rootElementID: "root",
+      showLauncher: false, // Set to false to render the chat window directly
+      crn: "crn:v1:bluemix:public:watsonx-orchestrate:us-south:a/ea3bac67a91b4a46b0526ded1cb88ad5:61093334-b55e-4075-8e6f-fcb3d779b029::", 
+      deploymentPlatform: "ibmcloud", 
+      chatOptions: {
+        //agentId: "74ed0b79-e2cb-4797-9f48-0bd6921460aa",
+        //agentEnvironmentId: "b1e20b7d-f238-4899-829b-279dedde7c2c"
+        //agentId: "c385f841-9c4a-431a-8bfb-f1ae85775fb3",
+        //agentEnvironmentId: "790f9fc4-f9aa-43be-b18b-3811413fbdaa"
+        agentId: "4ec076c8-e88d-4856-8f14-74e9b4ec8636",
+        agentEnvironmentId: "37d0e0f1-72fc-4e53-947b-8d1c91855a34"
+      },
+      layout: {
+        form: 'fullscreen-overlay',
+        showOrchestrateHeader: true,
+      }
+    };
+   
+  setTimeout(function () {
+    const script = document.createElement('script');
+    script.src = `${window.wxOConfiguration.hostURL}/wxochat/wxoLoader.js?embed=true`;
+    script.addEventListener('load', function () {
+      wxoLoader.init();
+    });
+    document.head.appendChild(script);
+  }, 0);
+    </script>
+  </head>
+
+  
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    header {
+      background-color: #4caf50;
+      color: white;
+      padding: 1rem 0;
+      text-align: center;
+    }
+
+    nav {
+      display: flex;
+      justify-content: center;
+      background-color: #333;
+    }
+
+    nav a {
+      color: white;
+      padding: 14px 20px;
+      text-decoration: none;
+      text-align: center;
+    }
+
+    nav a:hover {
+      background-color: #ddd;
+      color: black;
+    }
+
+    section {
+      padding: 2rem;
+    }
+
+    .container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-around;
+    }
+
+    .box {
+      flex: 1 1 300px;
+      margin: 1rem;
+      padding: 1rem;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      background-color: #f9f9f9;
+    }
+
+    .box h3 {
+      color: #4caf50;
+    }
+
+    footer {
+      background-color: #333;
+      color: white;
+      text-align: center;
+      padding: 1rem 0;
+      position: relative;
+      bottom: 0;
+      width: 100%;
+    }
+
+    @media (max-width: 768px) {
+      nav {
+        flex-direction: column;
+      }
+    }
+  </style>
+</html>
